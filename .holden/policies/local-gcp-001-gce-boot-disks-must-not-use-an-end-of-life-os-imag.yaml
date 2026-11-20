@@ -1,0 +1,24 @@
+id: LOCAL_GCP_001
+name: GCE boot disks must not use an end-of-life OS image family
+principle: patch-management
+severity: HIGH
+rationale: |
+  Boot images from end-of-life OS families receive no security patches.
+  Google also removes these families from the public image projects over
+  time, after which the reference fails at apply.
+message: |
+  boot_disk.initialize_params.image references an end-of-life OS image family.
+remediation: |
+  Use a supported image family, for example:
+    boot_disk {
+      initialize_params {
+        image = "debian-cloud/debian-12"
+      }
+    }
+resources:
+  google_compute_instance:
+    if_present:
+      path: boot_disk.initialize_params.image
+      then:
+        path: boot_disk.initialize_params.image
+        not_matches: "(debian-(8|9|10)|centos-(6|7|8)|ubuntu-(14|16|18|20)04|rhel-6)([^0-9]|$)"
