@@ -9,5 +9,5 @@ module "compute" {
   subnetwork            = google_compute_subnetwork.main.self_link
   kms_key_self_link     = google_kms_crypto_key.main.id
 
-  depends_on = [google_kms_crypto_key_iam_member.compute_service_agent]
+  depends_on = [time_sleep.kms_iam_propagation]
 }

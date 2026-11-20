@@ -51,9 +51,10 @@ No modules.
 | <a name="input_allow_stopping_for_update"></a> [allow\_stopping\_for\_update](#input\_allow\_stopping\_for\_update) | Allow Terraform to stop the instance to apply changes that require it (machine\_type, service\_account, scheduling). Without this, resizing a running instance aborts the apply. | `bool` | `true` | no |
 | <a name="input_delete_protection"></a> [delete\_protection](#input\_delete\_protection) | Whether to enable delete protection for the instance. | `bool` | `true` | no |
 | <a name="input_enable_confidential_compute"></a> [enable\_confidential\_compute](#input\_enable\_confidential\_compute) | Enable Confidential VM. Requires a machine\_type from a compatible family (N2D, C2D, N2, C3, C3D) -- incompatible with the f1-micro default. | `bool` | `false` | no |
-| <a name="input_image"></a> [image](#input\_image) | image type | `string` | `"debian-cloud/debian-9"` | no |
+| <a name="input_image"></a> [image](#input\_image) | Boot disk image or image family, e.g. debian-cloud/debian-12. Use a supported OS release: end-of-life families stop getting security patches and are eventually removed. | `string` | `"debian-cloud/debian-12"` | no |
 | <a name="input_kms_key_self_link"></a> [kms\_key\_self\_link](#input\_kms\_key\_self\_link) | Self link of the KMS key used to encrypt the boot disk. | `string` | n/a | yes |
 | <a name="input_machine_type"></a> [machine\_type](#input\_machine\_type) | machine type | `string` | `"f1-micro"` | no |
+| <a name="input_name"></a> [name](#input\_name) | Name of the Compute Engine instance. Must be unique per project and zone; changing it replaces the instance. | `string` | `"terraform-instance"` | no |
 | <a name="input_network"></a> [network](#input\_network) | The self\_link or name of the VPC network to attach to the instance. | `string` | n/a | yes |
 | <a name="input_project_id"></a> [project\_id](#input\_project\_id) | GCP project ID | `string` | n/a | yes |
 | <a name="input_scopes"></a> [scopes](#input\_scopes) | Scopes for instance | `list(string)` | `[]` | no |
@@ -65,7 +66,12 @@ No modules.
 
 | Name | Description |
 | ---- | ----------- |
-| <a name="output_instance"></a> [instance](#output\_instance) | The created Compute Engine instance. |
+| <a name="output_id"></a> [id](#output\_id) | Terraform ID of the instance, projects/{project}/zones/{zone}/instances/{name}. |
+| <a name="output_instance"></a> [instance](#output\_instance) | The created Compute Engine instance (full object, kept for compatibility; prefer the specific outputs). |
+| <a name="output_instance_id"></a> [instance\_id](#output\_instance\_id) | Server-assigned unique numeric ID of the instance. |
+| <a name="output_name"></a> [name](#output\_name) | Name of the instance. |
+| <a name="output_network_ip"></a> [network\_ip](#output\_network\_ip) | Internal IP address of the instance's primary network interface. |
+| <a name="output_self_link"></a> [self\_link](#output\_self\_link) | URI of the instance. |
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 
 ## Role and Permissions

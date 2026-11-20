@@ -105,12 +105,13 @@
         "google_compute_instance.vm_instance"
       ],
       "remediation": "Default to a supported image family such as debian-cloud/debian-12. Changing the image forces boot disk replacement for existing callers who rely on the default.",
+      "resolution": "var.image now defaults to debian-cloud/debian-12 (BREAKING: forces boot disk/instance replacement for callers relying on the old default). LOCAL_GCP_001 now guards this deterministically.",
       "resource": "variable.image",
       "severity": "HIGH",
-      "status": "open",
+      "status": "fixed",
       "suppression_reason": null,
       "title": "Default boot image is end-of-life Debian 9, and the image family no longer exists",
-      "unresolved_since": "2026-11-20"
+      "unresolved_since": null
     },
     {
       "confidence": "high",
@@ -123,12 +124,13 @@
       "line": 4,
       "principle": "reliability",
       "remediation": "Add a validated var.name (RFC 1035, max 63 chars), defaulting to the current value so existing callers see no diff.",
+      "resolution": "Added validated var.name, defaulting to \"terraform-instance\" so existing callers see no diff.",
       "resource": "google_compute_instance.vm_instance",
       "severity": "MEDIUM",
-      "status": "open",
+      "status": "fixed",
       "suppression_reason": null,
       "title": "Instance name is hardcoded, so the module can only be used once per project and zone",
-      "unresolved_since": "2026-11-20"
+      "unresolved_since": null
     },
     {
       "confidence": "high",
@@ -145,13 +147,14 @@
         "google_compute_instance.vm_instance"
       ],
       "remediation": "Reject any value whose final path segment is default: `!can(regex(\"(^|/)default$\", var.network))`.",
+      "resolution": "network validation now rejects any value whose last path segment is \"default\" (BREAKING: rejects self_links to the default VPC that were accepted before).",
       "resource": "variable.network",
       "severity": "LOW",
-      "status": "open",
+      "status": "fixed",
       "supersedes": "HLD_GCP_091",
       "suppression_reason": null,
       "title": "The network guard only rejects the bare string \"default\"; a self_link to the default VPC passes",
-      "unresolved_since": "2026-11-20"
+      "unresolved_since": null
     },
     {
       "confidence": "high",
@@ -168,12 +171,13 @@
         "variable.machine_type"
       ],
       "remediation": "Add a lifecycle precondition on the instance that, when confidential compute is on, machine_type starts with n2d-, c2d-, n2-, c3- or c3d-.",
+      "resolution": "Added a lifecycle precondition: enable_confidential_compute requires an n2d/c2d/n2/c3/c3d machine_type, so the mismatch fails at plan.",
       "resource": "google_compute_instance.vm_instance",
       "severity": "LOW",
-      "status": "open",
+      "status": "fixed",
       "suppression_reason": null,
       "title": "enable_confidential_compute = true with the default machine_type fails only at apply",
-      "unresolved_since": "2026-11-20"
+      "unresolved_since": null
     },
     {
       "confidence": "high",
@@ -189,12 +193,13 @@
         "variable.kms_key_self_link"
       ],
       "remediation": "Drop sensitive from kms_key_self_link and add plain outputs for id, name, self_link, instance_id and network_ip. Keep the full object output, still sensitive, for compatibility.",
+      "resolution": "Removed sensitive from kms_key_self_link and added id, instance_id, name, self_link and network_ip outputs; the full instance output stays (still sensitive) for compatibility.",
       "resource": "output.instance",
       "severity": "LOW",
-      "status": "open",
+      "status": "fixed",
       "suppression_reason": null,
       "title": "The only output is the whole instance object, marked sensitive",
-      "unresolved_since": "2026-11-20"
+      "unresolved_since": null
     },
     {
       "confidence": "medium",
@@ -211,12 +216,13 @@
         "google_kms_crypto_key.main"
       ],
       "remediation": "Insert a time_sleep (e.g. 60s) that depends on the IAM member, and have module.compute depend on the sleep.",
+      "resolution": "example/examplea adds time_sleep.kms_iam_propagation (60s) after the KMS IAM grant; module.compute now depends on it.",
       "resource": "module.compute",
       "severity": "LOW",
-      "status": "open",
+      "status": "fixed",
       "suppression_reason": null,
       "title": "Example creates the CMEK disk right after granting the compute service agent on the key, with no propagation wait",
-      "unresolved_since": "2026-11-20"
+      "unresolved_since": null
     }
   ],
   "scan_date": "2026-11-20T00:00:00Z",

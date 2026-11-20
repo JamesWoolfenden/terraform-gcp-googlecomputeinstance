@@ -1,4 +1,12 @@
-
+variable "name" {
+  type        = string
+  default     = "terraform-instance"
+  description = "Name of the Compute Engine instance. Must be unique per project and zone; changing it replaces the instance."
+  validation {
+    condition     = can(regex("^[a-z]([-a-z0-9]{0,61}[a-z0-9])?$", var.name))
+    error_message = "The name must be 1-63 characters of lowercase letters, digits and hyphens, start with a letter, and not end with a hyphen."
+  }
+}
 
 variable "project_id" {
   type        = string
@@ -21,8 +29,8 @@ variable "machine_type" {
 
 variable "image" {
   type        = string
-  default     = "debian-cloud/debian-9"
-  description = "image type"
+  default     = "debian-cloud/debian-12"
+  description = "Boot disk image or image family, e.g. debian-cloud/debian-12. Use a supported OS release: end-of-life families stop getting security patches and are eventually removed."
   validation {
     condition     = length(trimspace(var.image)) > 0
     error_message = "The image must be a non-empty string."
@@ -43,8 +51,8 @@ variable "network" {
   type        = string
   description = "The self_link or name of the VPC network to attach to the instance."
   validation {
-    condition     = length(trimspace(var.network)) > 0 && var.network != "default"
-    error_message = "The network must be a non-empty string and cannot be the default network."
+    condition     = length(trimspace(var.network)) > 0 && !can(regex("(^|/)default$", var.network))
+    error_message = "The network must be a non-empty string and cannot be the default network, by name or by self_link."
   }
 }
 
@@ -61,14 +69,11 @@ variable "subnetwork" {
 variable "kms_key_self_link" {
   type        = string
   description = "Self link of the KMS key used to encrypt the boot disk."
-  sensitive   = true
   validation {
     condition     = length(trimspace(var.kms_key_self_link)) > 0
     error_message = "The kms_key_self_link must be a non-empty string."
   }
 }
-
-
 
 variable "service_account_email" {
   type        = string
